@@ -26,4 +26,10 @@ To use an exported pack in the game, install **Cleaner Labels 2.2.1 or later** a
 
 Keep the project file so you can edit your designs after exporting.
 
+## Source code and permissions
+
+The [Reborn Modding Source Available License v1.0](LICENSE.md) lets you study, compile and modify Label Maker privately for personal, non-commercial use. You need written permission from RebornReaper to redistribute the editor, reuse its code in another project or use it commercially. GitHub's viewing and forking permissions still apply.
+
+You can share your own label packs for free, including the loader scripts the editor exports. Make sure you have permission to share any third-party artwork you include.
+
 Created by **RebornReaper** · Reborn Modding
