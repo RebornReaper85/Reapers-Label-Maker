@@ -11,6 +11,7 @@ public static class SelfTest
         var args=Environment.GetCommandLineArgs();int index=Array.IndexOf(args,"--workspace");if(index<0||index+1>=args.Length)throw new ArgumentException("Use --workspace <folder>.");
         var root=Path.GetFullPath(args[index+1]);var output=Path.Combine(root,"diagnostics","label-maker-"+AppInfo.Version);Directory.CreateDirectory(output);var checks=new List<string>();
         void Check(bool condition,string label){if(!condition)throw new Exception(label);checks.Add(label);}
+        CheckHelp(output,Check);
         var countSet=new ShopSet{Name="GBP Cash Labels"};
         Check(countSet.Display=="GBP Cash Labels · 0 labels","Empty set label count");
         countSet.NoteIds.Add("first");
@@ -444,6 +445,37 @@ public static class SelfTest
         File.WriteAllText(Path.Combine(AppContext.BaseDirectory,"self-test-result.txt"),"Passed "+checks.Count+" checks. In-game testing pending.\n"+output);
     }
 
+    static void CheckHelp(string output, Action<bool,string> check)
+    {
+        var editor=new MainWindow{ShowActivated=false,Opacity=0};
+        try
+        {
+            editor.Show();
+            var binding=editor.InputBindings.OfType<System.Windows.Input.KeyBinding>().Single(b=>b.Key==System.Windows.Input.Key.F1);
+            check(binding.Command==System.Windows.Input.ApplicationCommands.Help&&binding.Modifiers==System.Windows.Input.ModifierKeys.None,"F1 is bound to Help");
+            bool shown=false,links=false,layout=false;
+            editor.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded,new Action(()=>
+            {
+                var help=editor.OwnedWindows.OfType<WikiHelp>().SingleOrDefault();
+                if(help==null)return;
+                try
+                {
+                    help.Opacity=0;help.UpdateLayout();shown=help.IsVisible;
+                    var urls=help.Links.Select(b=>(string)b.Tag).ToHashSet();
+                    links=urls.Count==11&&urls.Contains(WikiHelp.Root)&&urls.All(u=>u==WikiHelp.Root||u.StartsWith(WikiHelp.Root+"/",StringComparison.Ordinal));
+                    layout=help.Links.All(b=>b.ActualWidth>0&&b.ActualHeight>0)&&help.InputBindings.Count==0;
+                    MainWindow.Snapshot(help,Path.Combine(output,"Help-menu.png"));
+                }
+                finally{help.Close();}
+            }));
+            System.Windows.Input.ApplicationCommands.Help.Execute(null,editor);
+            check(shown,"The bound Help command opens an owned guide window");
+            check(links,"Help offers eleven distinct Label Maker Wiki destinations");
+            check(layout,"Help links are laid out and F1 cannot nest a second menu");
+            check(editor.IsVisible,"Closing Help leaves the editor open");
+        }
+        finally{editor.Close();}
+    }
     static void CheckCustomLabels(string output, Action<bool,string> check)
     {
         var design = new CustomLabelDesign

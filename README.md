@@ -4,6 +4,8 @@ Design labels for *Cash Cleaner Simulator* and turn them into add-on packs for [
 
 **[User guide](https://github.com/RebornReaper85/Reapers-Label-Maker/wiki)** · [Make your first label](https://github.com/RebornReaper85/Reapers-Label-Maker/wiki/Make-Your-First-Label) · [Report a bug](https://github.com/RebornReaper85/Reapers-Label-Maker/issues/new)
 
+In Label Maker 0.2.53 or later, press **F1** or click **Help** in the title bar. Choose a topic to open its Wiki page in your browser, or press **Esc** to return to your project.
+
 ## What can I make?
 
 - Start with a cash, coin or marked-money template, or build a custom label with your own artwork.

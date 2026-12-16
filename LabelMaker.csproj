@@ -8,7 +8,7 @@
     <AssemblyName>Label Maker</AssemblyName>
     <Title>Reaper's Label Maker</Title>
     <Product>Reaper's Label Maker</Product>
-    <Version>0.2.52</Version>
+    <Version>0.2.53</Version>
     <Company>RebornReaper</Company>
     <Authors>RebornReaper</Authors>
     <ApplicationManifest>Properties\app.manifest</ApplicationManifest>

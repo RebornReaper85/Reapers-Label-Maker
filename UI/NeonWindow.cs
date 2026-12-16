@@ -19,9 +19,15 @@ public class NeonWindow : Window
         WindowStyle=WindowStyle.None;AllowsTransparency=true;Background=Brushes.Transparent;
         Icon=System.Windows.Media.Imaging.BitmapFrame.Create(new Uri("pack://application:,,,/Assets/Branding/LabelMaker.ico"));
         Foreground=Renderer.Brush("#F6EBD4");FontFamily=new FontFamily("Segoe UI");FontSize=14;
+        if(this is not WikiHelp)
+        {
+            InputBindings.Add(new KeyBinding(ApplicationCommands.Help,Key.F1,ModifierKeys.None));
+            CommandBindings.Add(new CommandBinding(ApplicationCommands.Help,(_,e)=>{e.Handled=true;OpenHelp();}));
+        }
         SourceInitialized+=(_,_)=>HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(WindowMessage);
         StateChanged+=(_,_)=>{if(frame!=null)frame.CornerRadius=new CornerRadius(WindowState==WindowState.Maximized?0:18);if(glow!=null)glow.CornerRadius=frame?.CornerRadius??new CornerRadius(18);};
     }
+    void OpenHelp()=>new WikiHelp(this){Owner=this}.ShowDialog();
     protected override void OnSourceInitialized(EventArgs e)
     {
         base.OnSourceInitialized(e);
@@ -34,6 +40,8 @@ public class NeonWindow : Window
             var button=new Button{Content=caption,ToolTip=tooltip,Width=32,Height=25,Padding=new Thickness(0),Margin=new Thickness(2,0,2,0),Background=Brushes.Transparent,BorderBrush=Brushes.Transparent,Foreground=Renderer.Brush(Green)};
             button.Click+=(_,_)=>action();controls.Children.Add(button);return button;
         }
+        if(this is not WikiHelp)
+            Control("Help · F1","Open the Label Maker user guide (F1)",OpenHelp).Width=82;
         if(ResizeMode!=ResizeMode.NoResize)
         {
             Control("—","Minimise",()=>WindowState=WindowState.Minimized);
