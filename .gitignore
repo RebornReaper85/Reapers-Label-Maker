@@ -1,0 +1,13 @@
+.build/
+bin/
+obj/
+dist/
+diagnostics/
+fixtures/
+.vs/
+*.user
+*.clproject
+!Examples/All 16 Templates.clproject
+*.zip
+*.pfx
+.env

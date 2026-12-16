@@ -1,0 +1,100 @@
+[
+  {
+    "Currency": "EUR",
+    "Amount": "€100",
+    "File": "EUR_100-atlas.png",
+    "Band": "#D3B819",
+    "BandBase": "#F6EDBC"
+  },
+  {
+    "Currency": "EUR",
+    "Amount": "€20",
+    "File": "EUR_20-atlas.png",
+    "Band": "#1E819E",
+    "BandBase": "#F6EDBC"
+  },
+  {
+    "Currency": "EUR",
+    "Amount": "€50",
+    "File": "EUR_50-atlas.png",
+    "Band": "#9E431E",
+    "BandBase": "#F6EDBC"
+  },
+  {
+    "Currency": "GBP",
+    "Amount": "£10",
+    "File": "GBP_10-atlas.png",
+    "Band": "#407E57",
+    "BandBase": "#F6EDBC"
+  },
+  {
+    "Currency": "GBP",
+    "Amount": "£20",
+    "File": "GBP_20-atlas.png",
+    "Band": "#1E819E",
+    "BandBase": "#F6EDBC"
+  },
+  {
+    "Currency": "GBP",
+    "Amount": "£5",
+    "File": "GBP_5-atlas.png",
+    "Band": "#794B7E",
+    "BandBase": "#F6EDBC"
+  },
+  {
+    "Currency": "GBP",
+    "Amount": "£50",
+    "File": "GBP_50-atlas.png",
+    "Band": "#9E431E",
+    "BandBase": "#F6EDBC"
+  },
+  {
+    "Currency": "JPY",
+    "Amount": "¥1,000",
+    "File": "JPY_1000-atlas.png",
+    "Band": "#407E57",
+    "BandBase": "#F6EDBC"
+  },
+  {
+    "Currency": "JPY",
+    "Amount": "¥10,000",
+    "File": "JPY_10000-atlas.png",
+    "Band": "#D3B819",
+    "BandBase": "#F6EDBC"
+  },
+  {
+    "Currency": "JPY",
+    "Amount": "¥5,000",
+    "File": "JPY_5000-atlas.png",
+    "Band": "#9E431E",
+    "BandBase": "#F6EDBC"
+  },
+  {
+    "Currency": "USD",
+    "Amount": "$10",
+    "File": "USD_10-atlas.png",
+    "Band": "#407E57",
+    "BandBase": "#F6EDBC"
+  },
+  {
+    "Currency": "USD",
+    "Amount": "$100",
+    "File": "USD_100-atlas.png",
+    "Band": "#D3B819",
+    "BandBase": "#F6EDBC"
+  },
+  {
+    "Currency": "USD",
+    "Amount": "$20",
+    "File": "USD_20-atlas.png",
+    "Band": "#1E819E",
+    "BandBase": "#F6EDBC"
+  },
+  {
+    "Currency": "USD",
+    "Amount": "$50",
+    "File": "USD_50-atlas.png",
+    "Band": "#9E431E",
+    "BandBase": "#F6EDBC"
+  }
+]

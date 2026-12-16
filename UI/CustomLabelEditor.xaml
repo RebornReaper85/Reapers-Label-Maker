@@ -1,0 +1,111 @@
+<UserControl x:Class="LabelMaker.CustomLabelEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Binding.SourceUpdated="DesignEdited">
+    <UserControl.Resources>
+        <Style x:Key="CustomSection" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Margin" Value="0,13,0,5"/>
+        </Style>
+        <Style TargetType="Slider">
+            <Setter Property="Margin" Value="0,4,0,8"/>
+            <Setter Property="AutoToolTipPlacement" Value="TopLeft"/>
+        </Style>
+    </UserControl.Resources>
+    <DockPanel Margin="3,12,3,0">
+        <Button DockPanel.Dock="Top" Content="+ New custom label" Click="NewLabel" HorizontalAlignment="Left"
+                Background="#536F49" Margin="0,0,0,10"/>
+        <Grid>
+            <TextBlock x:Name="Empty" Text="Create a custom label or select one from your pack."
+                       TextWrapping="Wrap" VerticalAlignment="Top" Foreground="#B8C1B4"/>
+            <ScrollViewer x:Name="Controls" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="Fields" Margin="0,0,8,8">
+                    <TextBlock Text="Label name"/>
+                    <TextBox x:Name="LabelName" MaxLength="80" AutomationProperties.Name="Label name"
+                             Text="{Binding Name, UpdateSourceTrigger=PropertyChanged, NotifyOnSourceUpdated=True}"/>
+
+                    <TextBlock Text="Shape and border" Style="{StaticResource CustomSection}"/>
+                    <ComboBox x:Name="ShapeChoice" AutomationProperties.Name="Background shape"
+                              SelectedItem="{Binding Shape, UpdateSourceTrigger=PropertyChanged, NotifyOnSourceUpdated=True}"/>
+                    <WrapPanel>
+                        <Button Tag="Fill" Click="PickColour" Margin="0,0,6,6">
+                            <StackPanel Orientation="Horizontal"><Border Width="15" Height="15" Background="{Binding Fill}" CornerRadius="3" Margin="0,0,7,0"/><TextBlock Text="Fill colour"/></StackPanel>
+                        </Button>
+                        <Button Tag="Border" Click="PickColour" Margin="0,0,0,6">
+                            <StackPanel Orientation="Horizontal"><Border Width="15" Height="15" Background="{Binding Border}" CornerRadius="3" Margin="0,0,7,0"/><TextBlock Text="Border colour"/></StackPanel>
+                        </Button>
+                    </WrapPanel>
+                    <TextBlock Text="{Binding Value, ElementName=FillOpacitySlider, StringFormat='Fill opacity  {0:P0}'}"/>
+                    <Slider x:Name="FillOpacitySlider" AutomationProperties.Name="Fill opacity" Maximum="1" TickFrequency="0.01" IsSnapToTickEnabled="True"
+                            Value="{Binding FillOpacity, UpdateSourceTrigger=PropertyChanged, NotifyOnSourceUpdated=True}"/>
+                    <UniformGrid Columns="2" Margin="0,0,0,4">
+                        <StackPanel Margin="0,0,12,0">
+                            <TextBlock Text="{Binding Value, ElementName=ShapeWidthSlider, StringFormat='Shape width  {0:0} px'}"/>
+                            <Slider x:Name="ShapeWidthSlider" AutomationProperties.Name="Shape width" Minimum="32" Maximum="256" TickFrequency="1" IsSnapToTickEnabled="True"
+                                    Value="{Binding ShapeWidth, UpdateSourceTrigger=PropertyChanged, NotifyOnSourceUpdated=True}"/>
+                        </StackPanel>
+                        <StackPanel x:Name="ShapeHeightControls">
+                            <TextBlock Text="{Binding Value, ElementName=ShapeHeightSlider, StringFormat='Shape height  {0:0} px'}"/>
+                            <Slider x:Name="ShapeHeightSlider" AutomationProperties.Name="Shape height" Minimum="32" Maximum="256" TickFrequency="1" IsSnapToTickEnabled="True"
+                                    Value="{Binding ShapeHeight, UpdateSourceTrigger=PropertyChanged, NotifyOnSourceUpdated=True}"/>
+                        </StackPanel>
+                    </UniformGrid>
+                    <TextBlock Text="{Binding Value, ElementName=BorderWidthSlider, StringFormat='Border width  {0:0} px'}"/>
+                    <Slider x:Name="BorderWidthSlider" AutomationProperties.Name="Border width" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True"
+                            Value="{Binding BorderWidth, UpdateSourceTrigger=PropertyChanged, NotifyOnSourceUpdated=True}"/>
+                    <StackPanel x:Name="CornerControls">
+                        <TextBlock Text="{Binding Value, ElementName=CornerRadiusSlider, StringFormat='Corner radius  {0:0} px'}"/>
+                        <Slider x:Name="CornerRadiusSlider" AutomationProperties.Name="Corner radius" Maximum="85" TickFrequency="1" IsSnapToTickEnabled="True"
+                                Value="{Binding CornerRadius, UpdateSourceTrigger=PropertyChanged, NotifyOnSourceUpdated=True}"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Image" Style="{StaticResource CustomSection}"/>
+                    <WrapPanel>
+                        <Button Content="Choose image" Click="ChooseImage" Margin="0,0,6,4"/>
+                        <Button x:Name="RemoveImageButton" Content="Remove image" Click="RemoveImage" Margin="0,0,0,4"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="ImageFile" TextWrapping="Wrap" Foreground="#B8C1B4" FontSize="12" Margin="0,1,0,5"/>
+                    <StackPanel x:Name="ImageControls">
+                        <TextBlock Text="{Binding Value, ElementName=ImageSizeSlider, StringFormat='Image size  {0:0} px'}"/>
+                        <Slider x:Name="ImageSizeSlider" AutomationProperties.Name="Image size" Minimum="8" Maximum="256" TickFrequency="1" IsSnapToTickEnabled="True"
+                                Value="{Binding ImageSize, UpdateSourceTrigger=PropertyChanged, NotifyOnSourceUpdated=True}"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Text" Style="{StaticResource CustomSection}"/>
+                    <TextBox x:Name="LabelText" AcceptsReturn="True" TextWrapping="Wrap" MaxLength="200" MinHeight="58" MaxHeight="130"
+                             VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Label text"
+                             Text="{Binding Text, UpdateSourceTrigger=PropertyChanged, NotifyOnSourceUpdated=True}"/>
+                    <DockPanel>
+                        <CheckBox DockPanel.Dock="Right" Content="Bold" VerticalAlignment="Center"
+                                  IsChecked="{Binding Bold, UpdateSourceTrigger=PropertyChanged, NotifyOnSourceUpdated=True}"/>
+                        <ComboBox x:Name="FontChoice" AutomationProperties.Name="Text font"
+                                  SelectedItem="{Binding Font, UpdateSourceTrigger=PropertyChanged, NotifyOnSourceUpdated=True}"/>
+                    </DockPanel>
+                    <TextBlock x:Name="FontFallback" TextWrapping="Wrap" Foreground="#C0D7A8" FontSize="12" Margin="0,0,0,6"/>
+                    <WrapPanel>
+                        <Button Tag="TextColour" Click="PickColour" Margin="0,0,6,6">
+                            <StackPanel Orientation="Horizontal"><Border Width="15" Height="15" Background="{Binding TextColour}" CornerRadius="3" Margin="0,0,7,0"/><TextBlock Text="Text colour"/></StackPanel>
+                        </Button>
+                        <Button Tag="TextOutline" Click="PickColour" Margin="0,0,0,6">
+                            <StackPanel Orientation="Horizontal"><Border Width="15" Height="15" Background="{Binding TextOutline}" CornerRadius="3" Margin="0,0,7,0"/><TextBlock Text="Outline colour"/></StackPanel>
+                        </Button>
+                    </WrapPanel>
+                    <UniformGrid Columns="2">
+                        <StackPanel Margin="0,0,12,0">
+                            <TextBlock Text="{Binding Value, ElementName=FontSizeSlider, StringFormat='Text size  {0:0} px'}"/>
+                            <Slider x:Name="FontSizeSlider" AutomationProperties.Name="Text size" Minimum="8" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                                    Value="{Binding FontSize, UpdateSourceTrigger=PropertyChanged, NotifyOnSourceUpdated=True}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Value, ElementName=TextOutlineWidthSlider, StringFormat='Outline width  {0:0} px'}"/>
+                            <Slider x:Name="TextOutlineWidthSlider" AutomationProperties.Name="Text outline width" Maximum="10" TickFrequency="1" IsSnapToTickEnabled="True"
+                                    Value="{Binding TextOutlineWidth, UpdateSourceTrigger=PropertyChanged, NotifyOnSourceUpdated=True}"/>
+                        </StackPanel>
+                    </UniformGrid>
+                    <Button Content="Reset image and text positions" Click="ResetPositions" HorizontalAlignment="Left" Margin="0,3,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</UserControl>

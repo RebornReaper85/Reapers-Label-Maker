@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Label Maker</AssemblyName>
+    <Title>Reaper's Label Maker</Title>
+    <Product>Reaper's Label Maker</Product>
+    <Version>0.2.52</Version>
+    <Company>RebornReaper</Company>
+    <Authors>RebornReaper</Authors>
+    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Branding\LabelMaker.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\Templates\*" Exclude="Assets\Templates\CashBlockClingFilm.png;Assets\Templates\Block-paper-and-shape.png;Assets\Templates\Frosted-film.png;Assets\Templates\Wrap-shadows.png;Assets\Templates\Wrap-highlights.png" />
+    <Resource Include="Assets\Branding\LabelMaker.ico" />
+  </ItemGroup>
+</Project>
