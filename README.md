@@ -2,7 +2,7 @@
 
 Design labels for *Cash Cleaner Simulator* and turn them into add-on packs for [Cleaner Labels](https://www.nexusmods.com/cashcleanersimulator/mods/197).
 
-**[User guide](https://github.com/RebornReaper85/Reapers-Label-Maker/wiki)** · [Make your first label](https://github.com/RebornReaper85/Reapers-Label-Maker/wiki/Make-Your-First-Label) · [Report a bug](https://github.com/RebornReaper85/Reapers-Label-Maker/issues/new)
+**[User guide](https://github.com/RebornReaper85/Reapers-Label-Maker/wiki)** · [Make your first label](https://github.com/RebornReaper85/Reapers-Label-Maker/wiki/Make-Your-First-Label) · [Roadmap to 1.0](ROADMAP.md) · [Report a bug](https://github.com/RebornReaper85/Reapers-Label-Maker/issues/new)
 
 In Label Maker 0.2.53 or later, press **F1** or click **Help** in the title bar. Choose a topic to open its Wiki page in your browser, or press **Esc** to return to your project.
 
